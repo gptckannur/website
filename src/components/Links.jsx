@@ -32,13 +32,15 @@ export default function Links() {
             </h3>
             <ul className="links__list">
               {quickLinks.map((item, i) => {
-                const isExternal = item.url && (item.url.startsWith('http') || item.url.startsWith('//'))
+                const href = item.file || item.url || '#'
+                const isExternal = href && (href.startsWith('http') || href.startsWith('//'))
+                const isPdf = href && href.toLowerCase().endsWith('.pdf')
                 return (
                   <li key={i}>
                     <a
-                      href={item.url}
-                      target={isExternal ? '_blank' : undefined}
-                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                      href={href}
+                      target={isExternal || isPdf ? '_blank' : undefined}
+                      rel={isExternal || isPdf ? 'noopener noreferrer' : undefined}
                     >
                       <ChevronRight size={14} /> {item.label}
                     </a>
